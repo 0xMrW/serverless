@@ -8,6 +8,7 @@ plugins:
 custom:
   tableName: 'users-table-${self:provider.stage}'
   landTableName: 'lands-table-${self:provider.stage}'
+  nftTableName: 'nfts-table-${self:provider.stage}'
 provider:
   name: aws
   runtime: nodejs14.x
@@ -24,11 +25,13 @@ provider:
         - dynamodb:DeleteItem
       Resource:
         - { "Fn::GetAtt": ["UsersDynamoDBTable", "Arn" ] }
-        - { "Fn::GetAtt": ["LandssDynamoDBTable", "Arn" ] }
+        - { "Fn::GetAtt": ["LandsDynamoDBTable", "Arn" ] }
+        - { "Fn::GetAtt": ["NFTsDynamoDBTable", "Arn" ] }
   environment:
     USERS_TABLE: ${self:custom.tableName}
     LANDS_TABLE: ${self:custom.landTableName}
-    IS_OFFLINE: false
+    NFTS_TABLE: ${self:custom.nftTableName}
+    IS_OFFLINE: true
 functions:
   app:
     handler: index.handler
@@ -46,8 +49,8 @@ functions:
   createSpecLand:
     handler: index.handler
     events:
-      - http: 'POST /api/specland/create'    
- 
+      - http: 'POST /api/specland/create'
+
 resources:
   Resources:
     UsersDynamoDBTable:
@@ -65,7 +68,7 @@ resources:
           ReadCapacityUnits: 1
           WriteCapacityUnits: 1
         TableName: ${self:custom.tableName}
-    LandssDynamoDBTable:
+    LandsDynamoDBTable:
       Type: 'AWS::DynamoDB::Table'
       Properties:
         AttributeDefinitions:
@@ -80,3 +83,18 @@ resources:
           ReadCapacityUnits: 1
           WriteCapacityUnits: 1
         TableName: ${self:custom.landTableName}
+    NFTsDynamoDBTable:
+      Type: 'AWS::DynamoDB::Table'
+      Properties:
+        AttributeDefinitions:
+          -
+            AttributeName: tokenId
+            AttributeType: S
+        KeySchema:
+          -
+            AttributeName: tokenId
+            KeyType: HASH
+        ProvisionedThroughput:
+          ReadCapacityUnits: 1
+          WriteCapacityUnits: 1
+        TableName: ${self:custom.nftTableName}

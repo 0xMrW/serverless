@@ -18,13 +18,23 @@ if (IS_OFFLINE === 'true') {
 
 app.use(bodyParser.json({ strict: false }));
 
-const getLands =  (req, res) => {
+const getLands = (req, res) => {
   const query = {
     TableName: LANDS_TABLE,
-    Key: {
-      userId: req.params.userId,
+    KeyConditionExpression: "#minLng = BETWEEN :lng_min AND :lng_max AND #maxLng = BETWEEN :lng_min AND :lng_max AND #minLat = BETWEEN :lat_min AND :lat_max AND #maxLat = BETWEEN :lat_min AND :lat_max",
+    ExpressionAttributeNames: {
+      "#minLng": "minLng",
+      "#maxLng": "maxLng",
+      "#minLat": "minLat",
+      "#maxLat": "maxLat",
     },
-  }
+    ExpressionAttributeValues: {
+      ":lng_min": req.params.lngMin,
+      ":lng_max": req.params.lngMax,
+      ":lat_min": req.params.latMin,
+      ":lat_max": req.params.latMax,
+    }
+  };
   dynamoDb.query(query, (error, result) => {
     if (error) {
       console.log(error);
@@ -41,7 +51,7 @@ const getLands =  (req, res) => {
 
 const createSpecLand = (req, res) => {
   const { landId, area, price, name, count, tilePath } = req.body;
-  if (price < 0 ) {
+  if (price < 0) {
     res.status(400).json({ error: '"Price" should be above 0' });
     return
   }
@@ -49,7 +59,10 @@ const createSpecLand = (req, res) => {
     TableName: LANDS_TABLE,
     Item: {
       landId: landId,
-      area: area,
+      minLng: area.minLng,
+      maxLng: area.maxLng,
+      minLat: area.minLat,
+      maxLat: area.maxLat,
       price: price,
       name: name,
       count: count,
@@ -67,7 +80,7 @@ const createSpecLand = (req, res) => {
   });
 }
 
-module.exports ={
+module.exports = {
   getLands,
   createSpecLand
 }

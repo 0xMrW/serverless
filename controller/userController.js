@@ -46,10 +46,13 @@ const createUser = (req, res) => {
   const { userId, role, name } = req.body;
   if (typeof userId !== 'string') {
     res.status(400).json({ error: '"userId" must be a string' });
+    return
   } else if (typeof name !== 'string') {
     res.status(400).json({ error: '"name" must be a string' });
+    return
   } else if (typeof role !== 'string') {
     res.status(400).json({ error: '"role" must be a string' });
+    return
   }
   const params = {
     TableName: USERS_TABLE,
@@ -63,6 +66,7 @@ const createUser = (req, res) => {
     if (error) {
       console.log(error);
       res.status(400).json({ error: 'Could not create user' });
+      return
     }
     res.json({ userId, role, name });
   });
