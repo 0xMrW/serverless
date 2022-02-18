@@ -50,7 +50,6 @@ const getFilteredNFT = (req, res) => {
         "#mnLng": "minLng",
         "#mxLng": "maxLng",
         "#mnLat": "minLat",
-        "#mxLat": "maxLat",
     },
     ExpressionAttributeValues: {
          ":minlng": req.body.lngMin,
