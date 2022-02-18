@@ -45,7 +45,7 @@ const getFilteredNFT = (req, res) => {
   //get Filtered.
   const params = {
     TableName: NFTS_TABLE,
-    KeyConditionExpression: "#minLng = BETWEEN :lng_min AND :lng_max AND #maxLng = BETWEEN :lng_min AND :lng_max AND #minLat = BETWEEN :lat_min AND :lat_max AND #maxLat = BETWEEN :lat_min AND :lat_max",
+    KeyConditionExpression: "#minLng = BETWEEN :lng_min AND :lng_max ",
     ExpressionAttributeNames: {
       "#minLng": "minLng",
       "#maxLng": "maxLng",
@@ -60,7 +60,7 @@ const getFilteredNFT = (req, res) => {
     }
   }
   // res.status(200).json({ error: 'Could not get nft', reason: params });
-  dynamoDb.scan(params, (error, result) => {
+  dynamoDb.query(params, (error, result) => {
     if (error) {
       console.log(error);
       res.status(400).json({ error: 'Could not get nft', reason: error });
