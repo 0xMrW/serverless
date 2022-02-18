@@ -67,8 +67,10 @@ const getFilteredNFT = (req, res) => {
         "#yr": "minLng",
     },
     ExpressionAttributeValues: {
-         ":minlng": parseFloat(req.body.lngMin),
-         ":maxlng": req.body.lngMax
+         ":minlng": req.body.lngMin,
+         ":maxlng": req.body.lngMax,
+         ":minlat": req.body.latMin,
+         ":maxlat": req.body.latMax,
     }
   }
   // res.status(200).json({ error: 'Could not get nft', reason: params });
