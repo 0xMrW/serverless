@@ -46,7 +46,7 @@ const getFilteredNFT = (req, res) => {
   const params = {
     TableName: NFTS_TABLE,
     ProjectionExpression: "#minLng, tokenId",
-    FilterExpression: "#minLng = BETWEEN :lng_min AND :lng_max ",
+    FilterExpression: "#minLng = BETWEEN :lng_min AND :lng_max",
     ExpressionAttributeNames: {
       "#minLng": "minLng",
       "#maxLng": "maxLng",
@@ -54,10 +54,10 @@ const getFilteredNFT = (req, res) => {
       "#maxLat": "maxLat",
     },
     ExpressionAttributeValues: {
-      ":lng_min": req.body.lngMin,
-      ":lng_max": req.body.lngMax,
-      ":lat_min": req.body.latMin,
-      ":lat_max": req.body.latMax,
+      ":lng_min": parseFloat(req.body.lngMin),
+      ":lng_max": parseFloat(req.body.lngMax),
+      ":lat_min": parseFloat(req.body.latMin),
+      ":lat_max": parseFloat(req.body.latMax),
     }
   }
   // res.status(200).json({ error: 'Could not get nft', reason: params });
