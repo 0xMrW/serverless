@@ -56,7 +56,7 @@ const getNFT = (req, res) => {
   dynamoDb.get(params, (error, result) => {
     if (error) {
       console.log(error);
-      res.status(400).json({ error: 'Could not get nft' });
+      res.status(400).json({ error: 'Could not get nft', reason:error });
     }
     if (result.Item) {
       const { tokenId, tokenUri, price, tilePath, count, image, owner, area } = result.Item;
