@@ -43,21 +43,32 @@ const getNFT = (req, res) => {
 
 const getFilteredNFT = (req, res) => {
   //get Filtered.
+  // const params = {
+  //   TableName: NFTS_TABLE,
+  //   ProjectionExpression: "#minLng, tokenId",
+  //   FilterExpression: "#minLng = BETWEEN :lng_min AND :lng_max",
+  //   ExpressionAttributeNames: {
+  //     "#minLng": "minLng",
+  //     "#maxLng": "maxLng",
+  //     "#minLat": "minLat",
+  //     "#maxLat": "maxLat",
+  //   },
+  //   ExpressionAttributeValues: {
+  //     ":lng_min": parseFloat(req.body.lngMin),
+  //     ":lng_max": parseFloat(req.body.lngMax),
+  //     ":lat_min": parseFloat(req.body.latMin),
+  //     ":lat_max": parseFloat(req.body.latMax),
+  //   }
+  // }
   const params = {
-    TableName: NFTS_TABLE,
-    ProjectionExpression: "#minLng, tokenId",
-    FilterExpression: "#minLng = BETWEEN :lng_min AND :lng_max",
+    ProjectionExpression: "#yr",
+    FilterExpression: "#yr between :start_yr and :end_yr",
     ExpressionAttributeNames: {
-      "#minLng": "minLng",
-      "#maxLng": "maxLng",
-      "#minLat": "minLat",
-      "#maxLat": "maxLat",
+        "#yr": "minLng",
     },
     ExpressionAttributeValues: {
-      ":lng_min": parseFloat(req.body.lngMin),
-      ":lng_max": parseFloat(req.body.lngMax),
-      ":lat_min": parseFloat(req.body.latMin),
-      ":lat_max": parseFloat(req.body.latMax),
+         ":start_yr": -160.160620,
+         ":end_yr": -160.160566 
     }
   }
   // res.status(200).json({ error: 'Could not get nft', reason: params });
