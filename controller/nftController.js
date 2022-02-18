@@ -21,13 +21,27 @@ app.use(bodyParser.json({ strict: false }));
 const getNFT = (req, res) => {
   let params
   //get One
-  if (req.params.tokenId)
+  if (req.params.tokenId) {
+
     params = {
       TableName: NFTS_TABLE,
       Key: {
         tokenId: req.params.tokenId,
       },
     }
+    dynamoDb.get(params, (error, result) => {
+      if (error) {
+        console.log(error);
+        res.status(400).json({ error: 'Could not get nft', reason: error });
+      }
+      if (result.Item) {
+        const { tokenId, tokenUri, price, tilePath, count, image, owner, area } = result.Item;
+        res.json({ tokenId, tokenUri, price, tilePath, count, image, owner, area });
+      } else {
+        res.status(404).json({ error: "NFT not found" });
+      }
+    });
+  }
   //get Area
   else if (req.body.lngMin) {
     params = {
@@ -46,25 +60,19 @@ const getNFT = (req, res) => {
         ":lat_max": req.body.latMax,
       }
     }
+    dynamoDb.query(params, (error, result) => {
+      if (error) {
+        console.log(error);
+        res.status(400).json({ error: 'Could not get nft', reason: error });
+      }
+      if (result.Item) {
+        const { tokenId, tokenUri, price, tilePath, count, image, owner, area } = result.Item;
+        res.json({ tokenId, tokenUri, price, tilePath, count, image, owner, area });
+      } else {
+        res.status(404).json({ error: "NFT not found" });
+      }
+    });
   }
-  //get All
-  else{
-    params = {
-      TableName: NFTS_TABLE
-    }
-  }
-  dynamoDb.get(params, (error, result) => {
-    if (error) {
-      console.log(error);
-      res.status(400).json({ error: 'Could not get nft', reason:error });
-    }
-    if (result.Item) {
-      const { tokenId, tokenUri, price, tilePath, count, image, owner, area } = result.Item;
-      res.json({ tokenId, tokenUri, price, tilePath, count, image, owner, area });
-    } else {
-      res.status(404).json({ error: "NFT not found" });
-    }
-  });
 }
 
 
