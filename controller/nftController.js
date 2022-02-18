@@ -19,11 +19,8 @@ if (IS_OFFLINE === 'true') {
 app.use(bodyParser.json({ strict: false }));
 
 const getNFT = (req, res) => {
-  let params
   //get One
-  if (req.params.tokenId) {
-
-    params = {
+  const params = {
       TableName: NFTS_TABLE,
       Key: {
         tokenId: req.params.tokenId,
@@ -41,38 +38,39 @@ const getNFT = (req, res) => {
         res.status(404).json({ error: "NFT not found" });
       }
     });
-  }
-  //get Area
-  else if (req.body.lngMin) {
-    params = {
-      TableName: NFTS_TABLE,
-      KeyConditionExpression: "#minLng = BETWEEN :lng_min AND :lng_max AND #maxLng = BETWEEN :lng_min AND :lng_max AND #minLat = BETWEEN :lat_min AND :lat_max AND #maxLat = BETWEEN :lat_min AND :lat_max",
-      ExpressionAttributeNames: {
-        "#minLng": "minLng",
-        "#maxLng": "maxLng",
-        "#minLat": "minLat",
-        "#maxLat": "maxLat",
-      },
-      ExpressionAttributeValues: {
-        ":lng_min": req.body.lngMin,
-        ":lng_max": req.body.lngMax,
-        ":lat_min": req.body.latMin,
-        ":lat_max": req.body.latMax,
-      }
+}
+
+
+const getFilteredNFT = (req, res) => {
+  //get Filtered.
+  const params = {
+    TableName: NFTS_TABLE,
+    KeyConditionExpression: "#minLng = BETWEEN :lng_min AND :lng_max AND #maxLng = BETWEEN :lng_min AND :lng_max AND #minLat = BETWEEN :lat_min AND :lat_max AND #maxLat = BETWEEN :lat_min AND :lat_max",
+    ExpressionAttributeNames: {
+      "#minLng": "minLng",
+      "#maxLng": "maxLng",
+      "#minLat": "minLat",
+      "#maxLat": "maxLat",
+    },
+    ExpressionAttributeValues: {
+      ":lng_min": req.body.lngMin,
+      ":lng_max": req.body.lngMax,
+      ":lat_min": req.body.latMin,
+      ":lat_max": req.body.latMax,
     }
-    dynamoDb.query(params, (error, result) => {
-      if (error) {
-        console.log(error);
-        res.status(400).json({ error: 'Could not get nft', reason: error });
-      }
-      if (result.Item) {
-        const { tokenId, tokenUri, price, tilePath, count, image, owner, area } = result.Item;
-        res.json({ tokenId, tokenUri, price, tilePath, count, image, owner, area });
-      } else {
-        res.status(404).json({ error: "NFT not found" });
-      }
-    });
   }
+  dynamoDb.query(params, (error, result) => {
+    if (error) {
+      console.log(error);
+      res.status(400).json({ error: 'Could not get nft', reason: error });
+    }
+    if (result.Item) {
+      const { tokenId, tokenUri, price, tilePath, count, image, owner, area } = result.Item;
+      res.json({ tokenId, tokenUri, price, tilePath, count, image, owner, area });
+    } else {
+      res.status(404).json({ error: "NFT not found" });
+    }
+  });
 }
 
 
@@ -111,5 +109,6 @@ const createNFT = (req, res) => {
 
 module.exports = {
   getNFT,
+  getFilteredNFT,
   createNFT
 }
