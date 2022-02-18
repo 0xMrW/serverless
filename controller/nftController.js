@@ -62,7 +62,6 @@ const getFilteredNFT = (req, res) => {
   // }
   const params = {
     TableName: NFTS_TABLE,
-    ProjectionExpression: "#yr",
     FilterExpression: "#yr between :minlng and :maxlng",
     ExpressionAttributeNames: {
         "#yr": "minLng",
@@ -80,7 +79,7 @@ const getFilteredNFT = (req, res) => {
     }
     if (result.Items) {
       // const { tokenId, tokenUri, price, tilePath, count, image, owner, area } = result.Items;
-      res.json(result.Items);
+      res.json({result:result.Items});
     } else {
       res.status(404).json({ error: "NFT not found" });
     }
