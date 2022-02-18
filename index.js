@@ -4,6 +4,7 @@ const express = require('express')
 const app = express()
 const AWS = require('aws-sdk');
 var cors = require('cors')
+app.use(cors())
 var apiRouter = require('./routes/api');
 
 
@@ -17,7 +18,6 @@ app.get('/', function (req, res) {
 })
 
 app.use('/api',apiRouter)
-app.use(cors())
 
 
 module.exports.handler = serverless(app);
