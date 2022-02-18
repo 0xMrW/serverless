@@ -42,27 +42,10 @@ const getNFT = (req, res) => {
 
 
 const getFilteredNFT = (req, res) => {
-  //get Filtered.
-  // const params = {
-  //   TableName: NFTS_TABLE,
-  //   ProjectionExpression: "#minLng, tokenId",
-  //   FilterExpression: "#minLng = BETWEEN :lng_min AND :lng_max",
-  //   ExpressionAttributeNames: {
-  //     "#minLng": "minLng",
-  //     "#maxLng": "maxLng",
-  //     "#minLat": "minLat",
-  //     "#maxLat": "maxLat",
-  //   },
-  //   ExpressionAttributeValues: {
-  //     ":lng_min": parseFloat(req.body.lngMin),
-  //     ":lng_max": parseFloat(req.body.lngMax),
-  //     ":lat_min": parseFloat(req.body.latMin),
-  //     ":lat_max": parseFloat(req.body.latMax),
-  //   }
-  // }
+  console.log("GET NFTS")
   const params = {
     TableName: NFTS_TABLE,
-    FilterExpression: "#mnLng between :minlng and :maxlng and #mxLng between :minlng and :maxlng and #mnLat between :minlat and :maxlat and #mxLat between :minlat and :maxlat ",
+    FilterExpression: "#mnLng between :minlng and :maxlng and #mxLng between :minlng and :maxlng and #mnLat between :minlat and :maxlat",
     ExpressionAttributeNames: {
         "#mnLng": "minLng",
         "#mxLng": "maxLng",
