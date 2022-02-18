@@ -31,7 +31,7 @@ provider:
     USERS_TABLE: ${self:custom.tableName}
     LANDS_TABLE: ${self:custom.landTableName}
     NFTS_TABLE: ${self:custom.nftTableName}
-    IS_OFFLINE: true
+    IS_OFFLINE: false
 functions:
   app:
     handler: index.handler
