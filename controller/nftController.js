@@ -70,10 +70,10 @@ const getFilteredNFT = (req, res) => {
         "#aa": "maxLat",
     },
     ExpressionAttributeValues: {
-      ":lng_min": req.body.lngMin,
-      ":lng_max": req.body.lngMax,
-      ":lat_min": req.body.latMin,
-      ":lat_max": req.body.latMax,
+      ":lng_min": -562,
+      ":lng_max": -150,
+      // ":lat_min": req.body.latMin,
+      // ":lat_max": req.body.latMax,
     }
   }
   dynamoDb.scan(params, (error, result) => {
