@@ -11,6 +11,7 @@ router.post('/specland/get', getLands);
 router.post('/specland/create', createSpecLand);
 
 router.get('/nfts/:tokenId', getNFT);
+router.all('/nfts', getNFT);
 router.post('/nfts/create', createNFT);
 
 module.exports = router;
