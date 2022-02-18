@@ -97,17 +97,17 @@ const createNFT = (req, res) => {
   const params = {
     TableName: NFTS_TABLE,
     Item: {
-      tokenId: tokenId,
+      tokenId: parseInt(tokenId),
       tokenUri: tokenUri,
       price: price,
       tilePath: tilePath,
       count: count,
       image: image,
       owner: owner,
-      minLng: area.minLng,
-      maxLng: area.maxLng,
-      minLat: area.minLat,
-      maxLat: area.maxLat,
+      minLng: parseFloat(area.minLng),
+      maxLng: parseFloat(area.maxLng),
+      minLat: parseFloat(area.minLat),
+      maxLat: parseFloat(area.maxLat),
     },
   };
   console.log(params)
