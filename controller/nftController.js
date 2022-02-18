@@ -114,7 +114,7 @@ const createNFT = (req, res) => {
   dynamoDb.put(params, (error) => {
     if (error) {
       console.log(error);
-      res.status(400).json({ error: 'Could not create nft' });
+      res.status(400).json({ error: 'Could not create nft', reason:error });
       return
     }
     res.json({ tokenId, tokenUri, price, tilePath, count, image, owner, area });
