@@ -62,7 +62,7 @@ const getFilteredNFT = (req, res) => {
   // }
   const params = {
     TableName: NFTS_TABLE,
-    FilterExpression: "#in between :minlng and :maxlng",
+    FilterExpression: "#in between :lng_min and :lng_max",
     ExpressionAttributeNames: {
         "#in": "minLng",
         "#an": "maxLng",
@@ -71,7 +71,7 @@ const getFilteredNFT = (req, res) => {
     },
     ExpressionAttributeValues: {
       ":lng_min": -562,
-      ":lng_max": -150,
+      ":lng_max": req.body.lngMax,
       // ":lat_min": req.body.latMin,
       // ":lat_max": req.body.latMax,
     }
