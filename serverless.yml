@@ -89,7 +89,7 @@ resources:
         AttributeDefinitions:
           -
             AttributeName: tokenId
-            AttributeType: S
+            AttributeType: N
           -
             AttributeName: minLat
             AttributeType: N

@@ -78,9 +78,9 @@ const getFilteredNFT = (req, res) => {
       console.log(error);
       res.status(400).json({ error: 'Could not get nft', reason: error });
     }
-    if (result.Item) {
-      const { tokenId, tokenUri, price, tilePath, count, image, owner, area } = result.Item;
-      res.json({ tokenId, tokenUri, price, tilePath, count, image, owner, area });
+    if (result.Items) {
+      // const { tokenId, tokenUri, price, tilePath, count, image, owner, area } = result.Items;
+      res.json(result.Items);
     } else {
       res.status(404).json({ error: "NFT not found" });
     }
