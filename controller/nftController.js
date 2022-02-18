@@ -45,7 +45,8 @@ const getFilteredNFT = (req, res) => {
   //get Filtered.
   const params = {
     TableName: NFTS_TABLE,
-    KeyConditionExpression: "#minLng = BETWEEN :lng_min AND :lng_max ",
+    ProjectionExpression: "#minLng, tokenId",
+    FilterExpression: "#minLng = BETWEEN :lng_min AND :lng_max ",
     ExpressionAttributeNames: {
       "#minLng": "minLng",
       "#maxLng": "maxLng",
@@ -59,19 +60,19 @@ const getFilteredNFT = (req, res) => {
       ":lat_max": req.body.latMax,
     }
   }
-  res.status(200).json({ error: 'Could not get nft', reason: params });
-  // dynamoDb.query(params, (error, result) => {
-  //   if (error) {
-  //     console.log(error);
-  //     res.status(400).json({ error: 'Could not get nft', reason: error });
-  //   }
-  //   if (result.Item) {
-  //     const { tokenId, tokenUri, price, tilePath, count, image, owner, area } = result.Item;
-  //     res.json({ tokenId, tokenUri, price, tilePath, count, image, owner, area });
-  //   } else {
-  //     res.status(404).json({ error: "NFT not found" });
-  //   }
-  // });
+  // res.status(200).json({ error: 'Could not get nft', reason: params });
+  dynamoDb.scan(params, (error, result) => {
+    if (error) {
+      console.log(error);
+      res.status(400).json({ error: 'Could not get nft', reason: error });
+    }
+    if (result.Item) {
+      const { tokenId, tokenUri, price, tilePath, count, image, owner, area } = result.Item;
+      res.json({ tokenId, tokenUri, price, tilePath, count, image, owner, area });
+    } else {
+      res.status(404).json({ error: "NFT not found" });
+    }
+  });
 }
 
 
