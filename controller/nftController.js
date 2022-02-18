@@ -71,7 +71,7 @@ const getFilteredNFT = (req, res) => {
     },
     ExpressionAttributeValues: {
       ":lng_min": -562,
-      ":lng_max": req.body.lngMax,
+      ":lng_max": 100,
       // ":lat_min": req.body.latMin,
       // ":lat_max": req.body.latMax,
     }
