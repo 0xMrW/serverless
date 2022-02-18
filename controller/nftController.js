@@ -63,13 +63,13 @@ const getFilteredNFT = (req, res) => {
   const params = {
     TableName: NFTS_TABLE,
     ProjectionExpression: "#yr",
-    FilterExpression: "#yr between :start_yr and :end_yr",
+    FilterExpression: "#yr between :minlng and :maxlng",
     ExpressionAttributeNames: {
         "#yr": "minLng",
     },
     ExpressionAttributeValues: {
-         ":start_yr": -160.160620,
-         ":end_yr": -160.160566 
+         ":minlng": req.body.lngMin,
+         ":maxlng": req.body.lngMax 
     }
   }
   // res.status(200).json({ error: 'Could not get nft', reason: params });
