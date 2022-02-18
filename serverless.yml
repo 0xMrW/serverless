@@ -26,7 +26,6 @@ provider:
       Resource:
         - { "Fn::GetAtt": ["UsersDynamoDBTable", "Arn" ] }
         - { "Fn::GetAtt": ["LandsDynamoDBTable", "Arn" ] }
-        - { "Fn::GetAtt": ["NFTsDynamoDBTable", "Arn" ] }
   environment:
     USERS_TABLE: ${self:custom.tableName}
     LANDS_TABLE: ${self:custom.landTableName}
@@ -83,18 +82,3 @@ resources:
           ReadCapacityUnits: 1
           WriteCapacityUnits: 1
         TableName: ${self:custom.landTableName}
-    NFTsDynamoDBTable:
-      Type: 'AWS::DynamoDB::Table'
-      Properties:
-        AttributeDefinitions:
-          -
-            AttributeName: tokenId
-            AttributeType: N
-        KeySchema:
-          -
-            AttributeName: tokenId
-            KeyType: HASH
-        ProvisionedThroughput:
-          ReadCapacityUnits: 1
-          WriteCapacityUnits: 1
-        TableName: ${self:custom.nftTableName}
