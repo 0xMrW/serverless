@@ -90,18 +90,6 @@ resources:
           -
             AttributeName: tokenId
             AttributeType: N
-          -
-            AttributeName: minLat
-            AttributeType: N
-          -
-            AttributeName: maxLat
-            AttributeType: N
-          -
-            AttributeName: minLng
-            AttributeType: N
-          -
-            AttributeName: maxLng
-            AttributeType: N
         KeySchema:
           -
             AttributeName: tokenId
