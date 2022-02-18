@@ -61,6 +61,7 @@ const getFilteredNFT = (req, res) => {
   //   }
   // }
   const params = {
+    TableName: NFTS_TABLE,
     ProjectionExpression: "#yr",
     FilterExpression: "#yr between :start_yr and :end_yr",
     ExpressionAttributeNames: {
