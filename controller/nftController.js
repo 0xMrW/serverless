@@ -62,7 +62,7 @@ const getFilteredNFT = (req, res) => {
   // }
   const params = {
     TableName: NFTS_TABLE,
-    FilterExpression: "#yr between :minlng and :maxlng",
+    FilterExpression: "#yr between :minlng and :maxlng and #yr between :minlat and :maxlat",
     ExpressionAttributeNames: {
         "#yr": "minLng",
     },
