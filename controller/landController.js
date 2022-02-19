@@ -92,7 +92,7 @@ const getPrice = (req, res) => {
   // }
   const query = {
     TableName: LANDS_TABLE,
-    KeyConditionExpression: "contains (#tilePath, :path )",
+    FilterExpression: "contains (#tilePath, :path )",
     ExpressionAttributeNames: {
       "#tilePath": "tilePath",
     },
@@ -101,7 +101,7 @@ const getPrice = (req, res) => {
     }
   };
 
-  dynamoDb.query(query, (error, result) => {
+  dynamoDb.scan(query, (error, result) => {
     if (error) {
       console.log(error);
       res.status(400).json({ error: 'Could not get user' });
