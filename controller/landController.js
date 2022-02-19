@@ -82,7 +82,7 @@ const createSpecLand = (req, res) => {
 
 
 const getPrice = (req, res) => {
-  const landPath = req.body.land;
+  const landPath = req.body.land[0];
   let price = 0;
   let count = 0;
   // if(landPath?.length>0){
@@ -97,7 +97,7 @@ const getPrice = (req, res) => {
       "#tilePath": "tilePath",
     },
     ExpressionAttributeValues: {
-      ":path": req.body.land[0],
+      ":path": landPath[0],
     }
   };
 
@@ -107,7 +107,7 @@ const getPrice = (req, res) => {
       res.status(400).json({ error: 'Could not get user' });
     }
     if (result) {
-      res.json({result:result, param:req.body.land[0]});
+      res.json({result:result, param:landPath[0]});
     } else {
       res.status(404).json({ error: "User not found" });
     }
