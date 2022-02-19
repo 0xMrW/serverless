@@ -9,7 +9,7 @@ router.post('/users', createUser);
 
 router.post('/specland/get', getLands);
 router.post('/specland/create', createSpecLand);
-router.post('/specland/create', getPrice);
+router.post('/specland/price', getPrice);
 
 router.get('/nfts/:tokenId', getNFT);
 router.get('/nfts', getNFT);
