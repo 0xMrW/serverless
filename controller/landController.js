@@ -19,31 +19,32 @@ if (IS_OFFLINE === 'true') {
 app.use(bodyParser.json({ strict: false }));
 
 const getLands = (req, res) => {
-  const query = {
+  const params = {
     TableName: LANDS_TABLE,
-    KeyConditionExpression: "#minLng = BETWEEN :lng_min AND :lng_max AND #maxLng = BETWEEN :lng_min AND :lng_max AND #minLat = BETWEEN :lat_min AND :lat_max AND #maxLat = BETWEEN :lat_min AND :lat_max",
+    FilterExpression: "#mnLng between :minlng and :maxlng and #mxLng between :minlng and :maxlng and #mnLat between :minlat and :maxlat",
     ExpressionAttributeNames: {
-      "#minLng": "minLng",
-      "#maxLng": "maxLng",
-      "#minLat": "minLat",
-      "#maxLat": "maxLat",
+        "#mnLng": "minLng",
+        "#mxLng": "maxLng",
+        "#mnLat": "minLat",
     },
     ExpressionAttributeValues: {
-      ":lng_min": req.params.lngMin,
-      ":lng_max": req.params.lngMax,
-      ":lat_min": req.params.latMin,
-      ":lat_max": req.params.latMax,
+         ":minlng": req.body.lngMin,
+         ":maxlng": req.body.lngMax,
+         ":minlat": req.body.latMin,
+         ":maxlat": req.body.latMax,
     }
-  };
-  dynamoDb.query(query, (error, result) => {
+  }
+  // res.status(200).json({ error: 'Could not get nft', reason: params });
+  dynamoDb.scan(params, (error, result) => {
     if (error) {
       console.log(error);
-      res.status(400).json({ error: 'Could not get user' });
+      res.status(400).json({ error: 'Could not get nft', reason: error });
     }
-    if (result) {
-      res.json(result);
+    if (result.Items) {
+      // const { tokenId, tokenUri, price, tilePath, count, image, owner, area } = result.Items;
+      res.json({result:result.Items});
     } else {
-      res.status(404).json({ error: "User not found" });
+      res.status(404).json({ error: "NFT not found" });
     }
   });
 }
@@ -82,45 +83,31 @@ const createSpecLand = (req, res) => {
 
 
 const getPrice = (req, res) => {
-  const landPath = req.body.land[0];
-  let price = 0;
-  let count = 0;
-  let resultA
-  let resultB
-  let resultC
-  let resultD
-  // if(landPath?.length>0){
-  //   for (let i = 0; i<landPath.length; i++){
-
-  //   }
-  // }
-  let query;
-  query = {
+  console.log("GET NFTS")
+  const params = {
     TableName: LANDS_TABLE,
-    KeyConditionExpression: "#minLng = BETWEEN :lng_min AND :lng_max AND #maxLng = BETWEEN :lng_min AND :lng_max AND #minLat = BETWEEN :lat_min AND :lat_max AND #maxLat = BETWEEN :lat_min AND :lat_max",
+    FilterExpression: "#mnLng between :minlng and :maxlng and #mxLng between :minlng and :maxlng and #mnLat between :minlat and :maxlat",
     ExpressionAttributeNames: {
-      "#minLng": "minLng",
-      "#maxLng": "maxLng",
-      "#minLat": "minLat",
-      "#maxLat": "maxLat",
+        "#mnLng": "minLng",
+        "#mxLng": "maxLng",
+        "#mnLat": "minLat",
     },
     ExpressionAttributeValues: {
-      ":lng_min": req.body.filter.lngMin,
-      ":lng_max": req.body.filter.lngMax,
-      ":lat_min": req.body.filter.latMin,
-      ":lat_max": req.body.filter.latMax,
+         ":minlng": req.body.lngMin,
+         ":maxlng": req.body.lngMax,
+         ":minlat": req.body.latMin,
+         ":maxlat": req.body.latMax,
     }
-  };
-
-  dynamoDb.query(query, (error, result) => {
+  }
+  dynamoDb.scan(params, (error, result) => {
     if (error) {
       console.log(error);
-      res.status(400).json({ error: 'Could not get land A' });
+      res.status(400).json({ error: 'Could not get nft', reason: error });
     }
-    if (result) {
-      res.status(200).json({ result: result });
+    if (result.Items) {
+      res.json({result:result.Items});
     } else {
-      res.status(200).json({ result: "no item" });
+      res.status(404).json({ error: "NFT not found" });
     }
   });
 

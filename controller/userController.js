@@ -24,7 +24,7 @@ const getUser =  (req, res) => {
   const params = {
     TableName: USERS_TABLE,
     Key: {
-      userId: req.params.userId,
+      userId: req.params.userId.toLowerCase(),
     },
   }
   dynamoDb.get(params, (error, result) => {
@@ -57,7 +57,7 @@ const createUser = (req, res) => {
   const params = {
     TableName: USERS_TABLE,
     Item: {
-      userId: userId,
+      userId: userId.toLowerCase(),
       role: role,
       name: name,
     },
