@@ -85,33 +85,70 @@ const getPrice = (req, res) => {
   const landPath = req.body.land[0];
   let price = 0;
   let count = 0;
+  let resultA
+  let resultB
+  let resultC
+  let resultD
   // if(landPath?.length>0){
   //   for (let i = 0; i<landPath.length; i++){
 
   //   }
   // }
-  const query = {
+  let query;
+  query = {
     TableName: LANDS_TABLE,
-    FilterExpression: "contains (#tilePath, :path )",
+    KeyConditionExpression: "#minLng = BETWEEN :lng_min AND :lng_max AND #maxLng = BETWEEN :lng_min AND :lng_max AND #minLat = BETWEEN :lat_min AND :lat_max AND #maxLat = BETWEEN :lat_min AND :lat_max",
     ExpressionAttributeNames: {
-      "#tilePath": "tilePath",
+      "#minLng": "minLng",
+      "#maxLng": "maxLng",
+      "#minLat": "minLat",
+      "#maxLat": "maxLat",
     },
     ExpressionAttributeValues: {
-      ":path": landPath[0],
+      ":lng_min": req.body.filter.lngMin,
+      ":lng_max": req.body.filter.lngMax,
+      ":lat_min": req.body.filter.latMin,
+      ":lat_max": req.body.filter.latMax,
     }
   };
 
-  dynamoDb.scan(query, (error, result) => {
+  dynamoDb.query(query, (error, result) => {
     if (error) {
       console.log(error);
-      res.status(400).json({ error: 'Could not get user' });
+      res.status(400).json({ error: 'Could not get land A' });
     }
     if (result) {
-      res.json({result:result, param:landPath[0]});
+      resultA = result
     } else {
-      res.status(404).json({ error: "User not found" });
+      resultA = "no item"
     }
   });
+  res.status(200).json({ result: resultA });
+
+
+
+  // query = {
+  //   TableName: LANDS_TABLE,
+  //   FilterExpression: "contains (#tilePath, :path )",
+  //   ExpressionAttributeNames: {
+  //     "#tilePath": "tilePath",
+  //   },
+  //   ExpressionAttributeValues: {
+  //     ":path": landPath[0],
+  //   }
+  // };
+
+  // dynamoDb.scan(query, (error, result) => {
+  //   if (error) {
+  //     console.log(error);
+  //     res.status(400).json({ error: 'Could not get user' });
+  //   }
+  //   if (result) {
+  //     res.json({result:result, param:landPath[0]});
+  //   } else {
+  //     res.status(404).json({ error: "User not found" });
+  //   }
+  // });
 
 }
 
