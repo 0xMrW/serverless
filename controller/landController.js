@@ -118,11 +118,9 @@ const getPrice = (req, res) => {
       res.status(400).json({ error: 'Could not get land A' });
     }
     if (result) {
-      resultA = result
-      res.status(200).json({ result: resultA });
+      res.status(200).json({ result: result });
     } else {
-      resultA = "no item"
-      res.status(200).json({ result: resultA });
+      res.status(200).json({ result: "no item" });
     }
   });
 
