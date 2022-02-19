@@ -119,11 +119,12 @@ const getPrice = (req, res) => {
     }
     if (result) {
       resultA = result
+      res.status(200).json({ result: resultA });
     } else {
       resultA = "no item"
+      res.status(200).json({ result: resultA });
     }
   });
-  res.status(200).json({ result: resultA });
 
 
 
