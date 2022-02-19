@@ -90,7 +90,6 @@ const getPrice = (req, res) => {
 
   //   }
   // }
-  res.status(400).json({ error: req.body.land, reason:typeof(req.body.land) });
   const query = {
     TableName: LANDS_TABLE,
     KeyConditionExpression: "contains (#tilePath, :path )",
