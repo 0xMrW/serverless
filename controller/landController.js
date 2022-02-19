@@ -82,7 +82,7 @@ const createSpecLand = (req, res) => {
 
 
 const getPrice = (req, res) => {
-  const landPath = req.params.land;
+  const landPath = req.body.land;
   let price = 0;
   let count = 0;
   // if(landPath?.length>0){
@@ -90,7 +90,7 @@ const getPrice = (req, res) => {
 
   //   }
   // }
-  res.status(400).json({ error: req.params.land, reason:typeof(req.params.land) });
+  res.status(400).json({ error: req.body.land, reason:typeof(req.body.land) });
   const query = {
     TableName: LANDS_TABLE,
     KeyConditionExpression: "contains (#tilePath, :path )",
@@ -98,7 +98,7 @@ const getPrice = (req, res) => {
       "#tilePath": "tilePath",
     },
     ExpressionAttributeValues: {
-      ":path": req.params.land[0],
+      ":path": req.body.land[0],
     }
   };
 
