@@ -107,7 +107,7 @@ const getPrice = (req, res) => {
       res.status(400).json({ error: 'Could not get user' });
     }
     if (result) {
-      res.json(result);
+      res.json({result:result, param:req.body.land[0]});
     } else {
       res.status(404).json({ error: "User not found" });
     }
