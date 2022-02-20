@@ -93,10 +93,10 @@ const getPrice = (req, res) => {
         "#mnLat": "minLat",
     },
     ExpressionAttributeValues: {
-         ":minlng": req.body.lngMin,
-         ":maxlng": req.body.lngMax,
-         ":minlat": req.body.latMin,
-         ":maxlat": req.body.latMax,
+         ":minlng": req.body.filter.lngMin,
+         ":maxlng": req.body.filter.lngMax,
+         ":minlat": req.body.filter.latMin,
+         ":maxlat": req.body.filter.latMax,
     }
   }
   dynamoDb.scan(params, (error, result) => {
