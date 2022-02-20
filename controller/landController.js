@@ -104,32 +104,29 @@ const getPrice = (req, res) => {
       console.log(error);
       res.status(400).json({ error: 'Could not get price', reason: error });
     }
+    let count = 0;
+    let price = 0
     if (result.Items) {
       specLands = result.Items
       if (specLands.length > 0) {
-        let count = 0;
-        let price = 0
         const landPath = req.body.land
         for (let i = 0; i < landPath.length; i++) {
           const tile = JSON.stringify(landPath[i])
-          for(let j = 0; j< specLands.length; j++){
+          for (let j = 0; j < specLands.length; j++) {
             const land = JSON.stringify(specLands[j].tilePath)
             if (land.indexOf(tile) !== -1) {
               console.log('element present');
               price += parseFloat(specLands[j].price)
-              count ++
+              count++
             }
           }
         }
-        res.status(200).json({ count: count, price: price });
       }
     }
-    else{
-      res.status(500).json({ error: 'Could not get price'});
-    }
+    res.status(200).json({ count: count, price: price });
   });
 
-  
+
 
 
   // query = {
