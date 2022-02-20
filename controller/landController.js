@@ -23,15 +23,15 @@ const getLands = (req, res) => {
     TableName: LANDS_TABLE,
     FilterExpression: "#mnLng between :minlng and :maxlng and #mxLng between :minlng and :maxlng and #mnLat between :minlat and :maxlat",
     ExpressionAttributeNames: {
-        "#mnLng": "minLng",
-        "#mxLng": "maxLng",
-        "#mnLat": "minLat",
+      "#mnLng": "minLng",
+      "#mxLng": "maxLng",
+      "#mnLat": "minLat",
     },
     ExpressionAttributeValues: {
-         ":minlng": req.body.lngMin,
-         ":maxlng": req.body.lngMax,
-         ":minlat": req.body.latMin,
-         ":maxlat": req.body.latMax,
+      ":minlng": req.body.lngMin,
+      ":maxlng": req.body.lngMax,
+      ":minlat": req.body.latMin,
+      ":maxlat": req.body.latMax,
     }
   }
   // res.status(200).json({ error: 'Could not get nft', reason: params });
@@ -42,7 +42,7 @@ const getLands = (req, res) => {
     }
     if (result.Items) {
       // const { tokenId, tokenUri, price, tilePath, count, image, owner, area } = result.Items;
-      res.json({result:result.Items});
+      res.json({ result: result.Items });
     } else {
       res.status(404).json({ error: "NFT not found" });
     }
@@ -83,20 +83,20 @@ const createSpecLand = (req, res) => {
 
 
 const getPrice = (req, res) => {
-  console.log("GET NFTS")
+  let specLands;
   const params = {
     TableName: LANDS_TABLE,
     FilterExpression: "#mnLng between :minlng and :maxlng and #mxLng between :minlng and :maxlng and #mnLat between :minlat and :maxlat",
     ExpressionAttributeNames: {
-        "#mnLng": "minLng",
-        "#mxLng": "maxLng",
-        "#mnLat": "minLat",
+      "#mnLng": "minLng",
+      "#mxLng": "maxLng",
+      "#mnLat": "minLat",
     },
     ExpressionAttributeValues: {
-         ":minlng": req.body.filter.lngMin,
-         ":maxlng": req.body.filter.lngMax,
-         ":minlat": req.body.filter.latMin,
-         ":maxlat": req.body.filter.latMax,
+      ":minlng": req.body.filter.lngMin,
+      ":maxlng": req.body.filter.lngMax,
+      ":minlat": req.body.filter.latMin,
+      ":maxlat": req.body.filter.latMax,
     }
   }
   dynamoDb.scan(params, (error, result) => {
@@ -105,12 +105,28 @@ const getPrice = (req, res) => {
       res.status(400).json({ error: 'Could not get nft', reason: error });
     }
     if (result.Items) {
-      res.json({result:result.Items});
-    } else {
-      res.status(404).json({ error: "NFT not found" });
+      specLands = result.Items
     }
   });
 
+  if (specLands.length > 0) {
+    let count = 0;
+    let price = 0
+
+    const landPath = req.body.land
+    for (let i = 0; i < landPath.length; i++) {
+      const tile = JSON.stringify(landPath[i])
+      for(let j = 0; j< specLands.length; j++){
+        const land = JSON.stringify(specLands[j].tilePath)
+        if (land.indexOf(tile) !== -1) {
+          console.log('element present');
+          price += specLands[j].price
+          count ++
+        }
+      }
+    }
+    res.status(200).json({ count: count, price: price });
+  }
 
 
   // query = {
