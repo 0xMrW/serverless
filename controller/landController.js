@@ -116,7 +116,7 @@ const getPrice = (req, res) => {
             const land = JSON.stringify(specLands[j].tilePath)
             if (land.indexOf(tile) !== -1) {
               console.log('element present');
-              price += specLands[j].price
+              price += parseFloat(specLands[j].price)
               count ++
             }
           }
